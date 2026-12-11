@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="description" content="Compress any photo locally in your browser with an integrated AI-style assistant. Works offline as a PWA." />
+  <title>SnapShrink — Photo Compressor &amp; Chat</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="icon.svg" alt="SnapShrink" class="brand-icon" />
+      <div>
+        <h1>SnapShrink</h1>
+        <p class="subtitle">100% Client-Side Photo Compressor &amp; Assistant</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="btn btn-secondary hidden" title="Install as App">Install App</button>
+      <button id="toggleChatBtn" class="btn btn-primary">💬 Chat Assistant</button>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <!-- Left / Main: Compressor -->
+    <section class="compressor-panel">
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload photo">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-content">
+          <div class="upload-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="18" width="92" height="64" rx="14" fill="#EEF2FF" stroke="#1E1B4B" stroke-width="3"/>
+              <path d="M24 68L45 45L62 62L76 49L96 68H24Z" fill="#A5B4FC" stroke="#1E1B4B" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="42" cy="36" r="7" fill="#FBBF24" stroke="#1E1B4B" stroke-width="2.5"/>
+              <path d="M98 10L101 17L108 20L101 23L98 30L95 23L88 20L95 17L98 10Z" fill="#34D399" stroke="#1E1B4B" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="16" cy="14" r="5" fill="#F472B6" stroke="#1E1B4B" stroke-width="2"/>
+            </svg>
+          </div>
+          <h2>Drop any photo here</h2>
+          <p>or <span class="link-text">browse files</span> (JPEG, PNG, WebP, GIF, BMP)</p>
+        </div>
+      </div>
+
+      <div id="workspace" class="workspace hidden">
+        <div class="controls-card">
+          <div class="control-group">
+            <label for="qualityRange">
+              Quality: <strong id="qualityValue">80%</strong>
+            </label>
+            <input type="range" id="qualityRange" min="10" max="100" value="80" />
+          </div>
+
+          <div class="control-group">
+            <label for="formatSelect">Output Format</label>
+            <select id="formatSelect">
+              <option value="image/webp">WebP (Smallest)</option>
+              <option value="image/jpeg">JPEG (Universal)</option>
+              <option value="image/png">PNG (Lossless)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="maxWidthInput">Max Width (px, optional)</label>
+            <input type="number" id="maxWidthInput" placeholder="Original" min="100" max="8000" />
+          </div>
+
+          <div class="control-actions">
+            <button id="downloadBtn" class="btn btn-primary" disabled>⬇ Download</button>
+            <button id="resetBtn" class="btn btn-secondary">New Photo</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <span class="stat-label">Original</span>
+            <strong id="originalSize">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Compressed</span>
+            <strong id="compressedSize">—</strong>
+          </div>
+          <div class="stat highlight">
+            <span class="stat-label">Saved</span>
+            <strong id="savingsPercent">—</strong>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <span class="badge">Original</span>
+            <img id="originalPreview" alt="Original photo preview" />
+          </div>
+          <div class="preview-card">
+            <span class="badge badge-accent">Compressed</span>
+            <img id="compressedPreview" alt="Compressed photo preview" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Chatbot -->
+    <aside id="chatPanel" class="chat-panel">
+      <div class="chat-header">
+        <div>
+          <h3>🤖 ShrinkBot</h3>
+          <span class="status-dot">Online · Local</span>
+        </div>
+        <button id="closeChatBtn" class="icon-btn" aria-label="Close chat">✕</button>
+      </div>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="msg bot">
+          <p>Hi! I'm <strong>ShrinkBot</strong>. Upload a photo and I can help you compress it, or just chat with me!</p>
+          <p class="hint">Try: <em>"set quality 60"</em>, <em>"use webp"</em>, <em>"max width 1200"</em>, or ask <em>"which format is best?"</em></p>
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask or command (e.g. 'set quality 70')..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
